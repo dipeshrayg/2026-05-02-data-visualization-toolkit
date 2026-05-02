@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive visualizer for mathematical functions with customizable parameters.">
+  <link rel="stylesheet" href="style.css">
+  <title>Data Visualization Toolkit</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Data Visualization Toolkit</h1>
+    <p>Explore mathematical functions with real-time interactive controls.</p>
+  </header>
+
+  <main>
+    <section id="controls">
+      <h2>Function Controls</h2>
+
+      <label for="function-select">Select Function:</label>
+      <select id="function-select" aria-label="Select Function">
+        <option value="sine">Sine</option>
+        <option value="cosine">Cosine</option>
+        <option value="tangent">Tangent</option>
+      </select>
+
+      <label for="amplitude-slider">Amplitude:</label>
+      <input type="range" id="amplitude-slider" min="0.1" max="5" step="0.1" value="1" aria-label="Amplitude">
+
+      <label for="frequency-slider">Frequency:</label>
+      <input type="range" id="frequency-slider" min="0.1" max="10" step="0.1" value="1" aria-label="Frequency">
+
+      <label for="phase-slider">Phase:</label>
+      <input type="range" id="phase-slider" min="0" max="6.28" step="0.1" value="0" aria-label="Phase">
+
+      <button id="randomize-button" class="control-button">Randomize</button>
+      <button id="reset-button" class="control-button">Reset</button>
+      <button id="play-pause-button" class="control-button">Pause</button>
+    </section>
+
+    <section id="canvas-container">
+      <h2>Function Visualization</h2>
+      <div id="canvas-wrapper" tabindex="0">
+        <!-- p5.js will dynamically create the canvas here -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Data Visualization Toolkit</p>
+    <p><a href="privacy-statement.html">Privacy Statement</a></p>
+  </footer>
+</body>
+</html>

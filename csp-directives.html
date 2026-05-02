@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Content Security Policy directives for the Data Visualization Toolkit.">
+  <link rel="stylesheet" href="style.css">
+  <title>Content Security Policy - Data Visualization Toolkit</title>
+</head>
+<body>
+  <header>
+    <h1>Content Security Policy</h1>
+    <p>Ensuring secure resource loading for the Data Visualization Toolkit.</p>
+  </header>
+
+  <main>
+    <section id="csp-policy">
+      <h2>Content Security Policy</h2>
+      <p>The Data Visualization Toolkit implements a Content Security Policy (CSP) to enhance security by mitigating the risk of attacks such as Cross-Site Scripting (XSS) and data injection. Below, we provide an overview of the CSP directives that are enforced:</p>
+
+      <h3>Default Policy</h3>
+      <p>Our default security policy restricts the loading of resources to trusted sources only. This ensures that malicious or unauthorized scripts and assets cannot be executed on the website.</p>
+
+      <h3>Specific Directives</h3>
+      <ul>
+        <li>
+          <strong>default-src</strong>: Restricts the default source of content unless explicitly defined in other directives.
+        </li>
+        <li>
+          <strong>script-src</strong>: Limits the sources from which JavaScript can be loaded. The Data Visualization Toolkit only allows scripts from <code>'self'</code> and the official <a href="https://cdnjs.com/" target="_blank">CDNJS</a>.
+        </li>
+        <li>
+          <strong>style-src</strong>: Restricts the sources from which CSS styles can be loaded. We only allow styles from <code>'self'</code>.
+        </li>
+        <li>
+          <strong>img-src</strong>: Ensures that images are loaded only from trusted sources, currently limited to <code>'self'</code>.
+        </li>
+        <li>
+          <strong>connect-src</strong>: Restricts connections to external resources. We allow connections only to trusted CDN providers, such as <a href="https://cdnjs.com/" target="_blank">CDNJS</a>, to retrieve required libraries like p5.js.
+        </li>
+        <li>
+          <strong>frame-ancestors</strong>: Ensures that the application cannot be embedded in other websites, preventing clickjacking attacks.
+        </li>
+      </ul>
+
+      <h3>Full CSP Header</h3>
+      <p>Below is the Content Security Policy header implemented for this application:</p>
+      <pre><code>Content-Security-Policy: 
+    default-src 'self';
+    script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/;
+    style-src 'self';
+    img-src 'self';
+    connect-src 'self' https://cdnjs.cloudflare.com;
+    frame-ancestors 'none';</code></pre>
+
+      <h3>Implications of CSP</h3>
+      <p>The implementation of a Content Security Policy ensures that no unauthorized or malicious content can be executed within the Data Visualization Toolkit. By adhering to the principles of least privilege, we limit the potential attack surface of the application.</p>
+
+      <h3>Updates to the Policy</h3>
+      <p>We are committed to maintaining the highest standards of security. As such, we reserve the right to update the CSP directives whenever necessary to adapt to new security challenges or technical requirements. Please revisit this page periodically to stay informed about our CSP updates.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Data Visualization Toolkit</p>
+    <p><a href="index.html">Back to Home</a></p>
+  </footer>
+</body>
+</html>
